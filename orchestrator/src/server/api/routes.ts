@@ -21,6 +21,7 @@ import { postApplicationProvidersRouter } from "./routes/post-application-provid
 import { postApplicationReviewRouter } from "./routes/post-application-review";
 import { profileRouter } from "./routes/profile";
 import { settingsRouter } from "./routes/settings";
+import { signedImportRouter } from "./routes/signed-import";
 import { tracerLinksRouter } from "./routes/tracer-links";
 import { visaSponsorsRouter } from "./routes/visa-sponsors";
 import { watchlistRouter } from "./routes/watchlist";
@@ -40,6 +41,7 @@ apiRouter.use("/pipeline", pipelineRouter);
 apiRouter.use("/post-application", postApplicationProvidersRouter);
 apiRouter.use("/post-application", postApplicationReviewRouter);
 apiRouter.use("/manual-jobs", manualJobsRouter);
+apiRouter.use("/signed", signedImportRouter);
 apiRouter.use("/webhook", webhookRouter);
 apiRouter.use("/profile", profileRouter);
 apiRouter.use("/database", databaseRouter);

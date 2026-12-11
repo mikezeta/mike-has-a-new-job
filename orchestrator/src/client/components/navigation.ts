@@ -1,5 +1,6 @@
 import {
   Columns3,
+  Download,
   Eye,
   FilePenLine,
   Home,
@@ -35,6 +36,12 @@ export const NAV_LINKS: NavLink[] = [
     label: "In Progress",
     icon: Columns3,
     activePaths: ["/applications/in-progress"],
+  },
+  {
+    to: "/signed-import",
+    label: "Signed Inbox",
+    icon: Download,
+    activePaths: ["/signed-import"],
   },
   {
     to: "/design-resume",

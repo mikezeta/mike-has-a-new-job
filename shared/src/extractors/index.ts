@@ -18,6 +18,7 @@ export const EXTRACTOR_SOURCE_IDS = [
   "wazzuf",
   "freehire",
   "eurojobs",
+  "signed",
   "manual",
 ] as const;
 
@@ -89,6 +90,7 @@ export const EXTRACTOR_SOURCE_METADATA: Record<
   wazzuf: { label: "WUZZUF", order: 110, category: "pipeline" },
   freehire: { label: "FreeHire", order: 115, category: "pipeline" },
   eurojobs: { label: "EuroJobs", order: 117, category: "pipeline" },
+  signed: { label: "Signed", order: 119, category: "manual" },
   manual: { label: "Manual", order: 120, category: "manual" },
 };
 
