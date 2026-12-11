@@ -29,6 +29,7 @@ import { OfflinePage } from "./pages/OfflinePage";
 import { OnboardingPage } from "./pages/OnboardingPage";
 import { OrchestratorPage } from "./pages/OrchestratorPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { SignedImportPage } from "./pages/SignedImportPage";
 import { SignInPage } from "./pages/SignInPage";
 import { SsoCallbackPage } from "./pages/SsoCallbackPage";
 import { TracerLinksPage } from "./pages/TracerLinksPage";
@@ -178,6 +179,7 @@ export const App: React.FC = () => {
 
                 {/* Application routes */}
                 <Route path="/overview" element={<HomePage />} />
+                <Route path="/signed-import" element={<SignedImportPage />} />
                 <Route
                   path="/oauth/gmail/callback"
                   element={<GmailOauthCallbackPage />}
