@@ -1,6 +1,6 @@
 import { PageHeader, PageMain } from "@client/components/layout";
 import { Button } from "@/components/ui/button";
-import { Download, FileJson, Upload } from "lucide-react";
+import { Copy, Download, FileJson, Upload } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -28,6 +28,36 @@ const SIGNED_IMPORT_TEMPLATE = `{
     }
   ]
 }`;
+
+
+const SIGNED_EXPORT_PROMPT = `Convert the Signed job search results in this conversation into a JobOps import payload.
+
+Return valid JSON only, with this exact envelope:
+{"jobs":[...]}
+
+Include every job shown in the latest results, up to 50. Do not invent missing facts or silently exclude jobs. Use null for unknown optional values.
+
+For each job include:
+- jobId: Signed job ID
+- title
+- company
+- jobUrl: original listing URL (preferred)
+- applyUrl: direct apply URL when available
+- companyUrl
+- location: use one eligible location, preferably Spain if the role is available there
+- datePosted: YYYY-MM-DD when known
+- description: full job description only when available
+- salary: original salary text
+- salaryMin, salaryMax: numbers only when explicitly stated
+- salaryCurrency: 3-letter currency code when known
+- workSetting: remote, hybrid, on-site, remote-worldwide, or remote-in-country
+- seniority
+- jobFamily
+- employmentType
+- industry
+- companyDescription
+
+Preserve the Signed job IDs and original URLs exactly. Include all available facts, use null when unknown, and output no Markdown fences or commentary.`;
 
 type ImportResult = {
   imported: number;
@@ -97,7 +127,7 @@ export const SignedImportPage: React.FC = () => {
     }
   };
 
-  const copyTemplate = async () => {
+  const copyExportPrompt = async () => {\n    try {\n      await navigator.clipboard.writeText(SIGNED_EXPORT_PROMPT);\n      setError(null);\n    } catch {\n      setError("Clipboard access was blocked. The export prompt is available in the app source.");\n    }\n  };\n\n  const copyTemplate = async () => {
     try {
       await navigator.clipboard.writeText(SIGNED_IMPORT_TEMPLATE);
       setError(null);
@@ -130,7 +160,7 @@ export const SignedImportPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-5 space-y-2">
+            <div className="mt-4 flex flex-wrap gap-2">\n              <Button type="button" size="sm" variant="outline" onClick={() => void copyExportPrompt()}>\n                <Copy className="mr-2 h-4 w-4" />\n                Copy ChatGPT export prompt\n              </Button>\n              <span className="self-center text-xs text-muted-foreground">Paste it into this chat after running a Signed search.</span>\n            </div>\n\n            <div className="mt-5 space-y-2">
               <label htmlFor="signed-json" className="text-sm font-medium">
                 Signed jobs JSON
               </label>
